@@ -1,4 +1,5 @@
 # archivemount.yazi
+
 Mounting and unmounting archives in yazi in Linux using `archivemount` command. You can now temporarily view and edit files inside your archive creating a new archive along with original, all using the
 features of `archivemount`. You can also view mounpoints in your system based on the list provided by command `mount` on Linux.
 
