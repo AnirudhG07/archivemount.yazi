@@ -1,7 +1,4 @@
 # archivemount.yazi
-This is the fork of  https://github.com/AnirudhG07/archivemount.yazi
-This fork is made for archivemount-ng with aded support for readonly mounts, additional format support and .orig file deletion options
-
 Mounting and unmounting archives in yazi in Linux using `archivemount` command. You can now temporarily view and edit files inside your archive creating a new archive along with original, all using the
 features of `archivemount`. You can also view mounpoints in your system based on the list provided by command `mount` on Linux.
 
@@ -15,9 +12,9 @@ features of `archivemount`. You can also view mounpoints in your system based on
 >
 > Currently, it works on Linux. Help wanted for MacOS!
 
-1. [archivemount-ng](https://git.sr.ht/~nabijaczleweli/archivemount-ng)
+1. [archivemount](https://github.com/cybernoid/archivemount) or [archivemount-ng](https://git.sr.ht/~nabijaczleweli/archivemount-ng)
 
-You can download the command using `sudo apt install archivemount` or build from source from their github repository.
+You can install it with `sudo apt install archivemount`, or build it from source.
 
 2. [Yazi](https://github.com/sxyazi/yazi) version >= 0.4.x
 
@@ -27,9 +24,8 @@ To install `archivemount.yazi` in Linux, you can run the below command -
 
 ```bash
 ya pkg add AnirudhG07/archivemount
-# OR
-git clone https://github.com/r00teniy/archivemount.yazi ~/.config/yazi/plugins/archivemount.yazi
 ```
+
 ## Usages
 
 To use the UI extension of `archivemount.yazi`, add the following in your `~/.config/yazi/main.lua` -
@@ -37,8 +33,8 @@ To use the UI extension of `archivemount.yazi`, add the following in your `~/.co
 ```lua
 require("archivemount"):setup({
 	keep_orig_backup = false, --default = true
-	verify_content = true, --default = true
-	max_wait_time = 120 --default = 60 (because archivemount doesn't have separate unmount option we need to wait for it to finish writing zip file. 60 second is enough for ~1G file on my system
+	verify_content = true, --default = true,
+	max_wait_time = 120, --default = 60. archivemount keeps writing the archive after unmount, so we wait for it to finish; 60s is enough for ~1G
 })
 ```
 
@@ -68,9 +64,8 @@ desc = "Unmount and discard changes to original archive"
 
 ## Which Archive files can you use?
 
-this version supports:
- Edit: .zip,.czb,.tar,.tar.gz,.tgz,.tar.bz2
- Read-only: .7z,.cb7,.rar,.cbr,.iso(does not support winodws installation media)
+- Read and write: `.zip`, `.czb`, `.tar`, `.tar.gz`, `.tgz`, `.tar.bz2`
+- Read-only: `.7z`, `.cb7`, `.rar`, `.cbr`, `.iso` (Windows installation media is not supported)
 
 ## Explore Yazi
 
